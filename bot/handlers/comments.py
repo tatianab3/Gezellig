@@ -68,14 +68,14 @@ async def reply_to_comment(update: Update, context: CallbackContext) -> None:
 
     if is_comment_rate_limit_exceeded(comment.post, user):
         await update.message.reply_text(
-            f"🙅‍♂️ Извините, вы комментировали слишком часто и достигли дневного лимита"
+            f"🙅‍♂️ Извините, вы настолько часто комментировали, что достигли дневного лимита"
         )
         return None
 
     text = update.message.text or update.message.caption
     if not text:
         await update.message.reply_text(
-            f"😣 (придумано ИИ, TODO заменить) К сожалению, пока я умею отвечать только текстом"
+            f"😣 К сожалению, пока я умею отвечать только текстом"
         )
         return None
 
@@ -139,14 +139,14 @@ async def comment_to_post(update: Update, context: CallbackContext) -> None:
 
     if is_comment_rate_limit_exceeded(post, user):
         await update.message.reply_text(
-            f"🙅‍♂️ Извините, вы комментировали слишком часто и достигли дневного лимита"
+            f"🙅‍♂️ Извините, вы настолько часто комментировали, что достигли дневного лимита"
         )
         return None
 
     text = update.message.text or update.message.caption
     if not text:
         await update.message.reply_text(
-            f"😣 (придумано ИИ, TODO заменить) К сожалению, пока я умею отвечать только текстом"
+            f"😣 К сожалению, пока я умею отвечать только текстом"
         )
         return None
 
@@ -156,7 +156,7 @@ async def comment_to_post(update: Update, context: CallbackContext) -> None:
 
     if len(text) < MIN_COMMENT_LEN:
         await update.message.reply_text(
-            f"😋 (придумано ИИ, TODO заменить) Ваш комментарий слишком короткий, поэтому я не буду публиковать его в Клубе. Он останется в чате"
+            f"😋 Ваш комментарий отлично подходит для чата, поэтому мы оставили его только там. В клуб уходят чуть комментарии побольше."
         )
         return None
 

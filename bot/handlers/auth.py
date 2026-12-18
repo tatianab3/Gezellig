@@ -13,7 +13,7 @@ from users.models.user import User
 async def command_auth(update: Update, context: CallbackContext) -> None:
     if not update.message or not update.message.text or " " not in update.message.text:
         await update.effective_chat.send_message(
-            "☝️ (придумано ИИ, TODO заменить) Нужно прислать мне секретный код. "
+            "☝️ Нужно прислать мне секретный код. "
             f"Напишите /auth и код из <a href=\"{settings.APP_HOST}/user/me/edit/bot/\">профиля в Клубе</a> "
             "через пробел. Только не публикуйте его в публичных чатах!",
             parse_mode=ParseMode.HTML
@@ -38,7 +38,7 @@ async def command_auth(update: Update, context: CallbackContext) -> None:
     user.save()
 
     try:
-        await update.effective_chat.send_message(f"Отличный код! Приятно познакомиться, {user.slug}")
+        await update.effective_chat.send_message(f"Отлично, код найден! Приятно познакомиться, {user.slug}")
     except Forbidden:
         return None
 

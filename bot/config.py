@@ -3,6 +3,8 @@ from urllib.parse import urlparse
 
 from django.conf import settings
 
+from club.templatetags.club_brand import club_email
+
 CLUB_HOST_RE = re.escape(urlparse(settings.APP_HOST).netloc)
 BOT_PROFILE_URL = f"{settings.APP_HOST}/user/me/edit/bot/"
 
@@ -10,9 +12,10 @@ BOT_PROFILE_URL = f"{settings.APP_HOST}/user/me/edit/bot/"
 # Если включите ИИ — верните после абзаца про реплаи строку:
 # "Ещё во мне есть ИИ-помощник, который умеет искать и подсказывать информацию по материалам Клуба.\n"
 # Список всего, что связано с ИИ, — в TODO.md, раздел 3.
-WELCOME_MESSAGE = f"""✖️ <b>(придумано ИИ, TODO заменить) Я — бот клуба «{settings.CLUB_NAME}»</b>\n
+WELCOME_MESSAGE = f"""✖️ <b>Я — бот клуба «{settings.CLUB_NAME}»</b>\n
 Через меня можно отвечать на комментарии и посты: просто ответьте реплаем на сообщение, и я опубликую ваш ответ в Клубе.
 Так можно участвовать в обсуждениях, не открывая сайт.\n
+Если вдруг есть вопросы, пишите нам на <a href="mailto:{club_email('subscription')}">{club_email('subscription')}</a>.\n
 Вот команды, которые я знаю:
 /top - Топ событий в Клубе
 /random - Случайный пост из Клуба
@@ -21,7 +24,7 @@ WELCOME_MESSAGE = f"""✖️ <b>(придумано ИИ, TODO заменить)
 /auth - Привязать бота к аккаунту в Клубе
 /help - Справка"""
 
-ANONYMOUS_MESSAGE = f"""(придумано ИИ, TODO заменить) Здравствуйте! Мы пока не знакомы. Привяжите меня к аккаунту командой /auth с
+ANONYMOUS_MESSAGE = f"""Здравствуйте! Мы пока не знакомы. Привяжите меня к аккаунту командой /auth с
 <a href=\"{BOT_PROFILE_URL}\">кодом из профиля</a> через пробел"""
 
 BOT_USERNAME = settings.TELEGRAM_BOT_URL.rstrip("/").rsplit("/", 1).pop() if settings.TELEGRAM_BOT_URL else ""

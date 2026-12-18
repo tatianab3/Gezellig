@@ -44,26 +44,26 @@ async def get_club_user(update: Update):
     user = User.objects.filter(telegram_id=update.effective_user.id).first()
     if not user:
         if update.callback_query:
-            await update.callback_query.answer(text=f"☝️ (придумано ИИ, TODO заменить) Привяжите бота к профилю")
+            await update.callback_query.answer(text=f"☝️Привяжите бота к профилю")
         else:
             await update.message.reply_text(
-                f"😐 (придумано ИИ, TODO заменить) Привяжите <a href=\"{settings.APP_HOST}/user/me/edit/bot/\">бота</a> к профилю",
+                f"😐Привяжите <a href=\"{settings.APP_HOST}/user/me/edit/bot/\">бота</a> к профилю",
                 parse_mode=ParseMode.HTML
             )
         return None
 
     if user.is_banned:
         if update.callback_query:
-            await update.callback_query.answer(text=f"🙈 (придумано ИИ, TODO заменить) Ваш аккаунт заблокирован")
+            await update.callback_query.answer(text=f"🙈 К сожалению ваш аккаунт заблокирован")
         else:
-            await update.message.reply_text(f"🙈 (придумано ИИ, TODO заменить) Ваш аккаунт заблокирован")
+            await update.message.reply_text(f"🙈 К сожалению ваш аккаунт заблокирован")
         return None
 
     if not user.is_member:
         if update.callback_query:
-            await update.callback_query.answer(text=f"😣 (придумано ИИ, TODO заменить) Срок вашего членства в Клубе закончился. Продлите его, чтобы пользоваться ботом")
+            await update.callback_query.answer(text=f"😣 Срок вашего членства в Клубе закончился. Продлите его, чтобы пользоваться ботом")
         else:
-            await update.message.reply_text(f"😣 (придумано ИИ, TODO заменить) Срок вашего членства в Клубе закончился. Продлите его, чтобы пользоваться ботом")
+            await update.message.reply_text(f"😣 Срок вашего членства в Клубе закончился. Продлите его, чтобы пользоваться ботом")
         return None
 
     return user
@@ -87,7 +87,7 @@ async def get_club_comment(update: Update) -> Optional[Comment]:
 
     comment = Comment.objects.filter(id=comment_id).first()
     if not comment:
-        await update.message.reply_text(f"🤨 (придумано ИИ, TODO заменить) Комментарий '{comment_id}' не найден: возможно, он был удалён")
+        await update.message.reply_text(f"🤨 Комментарий '{comment_id}' не найден: возможно, он был удалён")
         return None
 
     return comment
@@ -111,7 +111,7 @@ async def get_club_post(update: Update) -> Optional[Post]:
 
     post = Post.objects.filter(slug=post_id).first()
     if not post or not post.is_commentable:
-        await update.message.reply_text(f"🤨 (придумано ИИ, TODO заменить) Пост не найден: возможно, он был удалён или скрыт")
+        await update.message.reply_text(f"🤨 Пост не найден: возможно, он был удалён или скрыт")
         return None
 
     return post
